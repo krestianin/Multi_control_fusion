@@ -1,5 +1,8 @@
 # Learning Per-Layer Fusion for Multi-Control Diffusion Models
 
+<img width="2048" height="412" alt="image" src="https://github.com/user-attachments/assets/9c8ba3f0-788f-4011-b41d-3f8862066828" />
+
+
 This project explores learned fusion for multi-control text-to-image diffusion. Instead of manually choosing fixed global weights for multiple ControlNet branches, the system learns how strongly to combine Canny edge control and monocular depth control at each ControlNet residual injection point.
 
 The project is built around Stable Diffusion v1.5 with two frozen ControlNet branches: one for Canny edges and one for depth. A lightweight fusion network predicts Canny/depth mixing weights for the residuals that are injected into the frozen Stable Diffusion U-Net. The goal is to make multi-control generation more adaptive than standard fixed-weight ControlNet fusion.
@@ -27,6 +30,8 @@ The pipeline uses:
 During training, the Stable Diffusion U-Net and both ControlNets remain frozen. Only the fusion network is trained. For each image, the model samples a timestep, adds Gaussian noise to the latent, runs both ControlNet branches, fuses their residual outputs, and sends the fused residuals into the U-Net. The loss is the standard denoising MSE between predicted noise and sampled noise.
 
 The fusion module predicts one Canny/depth weight pair for every ControlNet injection point, including the down-block residuals and the mid-block residual.
+
+<img width="1538" height="514" alt="image" src="https://github.com/user-attachments/assets/78c981e5-517d-4355-aae5-5c38f0a44a90" />
 
 ## Architecture
 
